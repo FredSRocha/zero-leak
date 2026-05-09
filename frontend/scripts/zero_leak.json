@@ -1,0 +1,848 @@
+{
+  "address": "Gc4gctNHzd8PRA1dpfsc6DyxX3Tg8GefXYs8PNcq7Wa2",
+  "metadata": {
+    "name": "zero_leak",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "close_seal",
+      "docs": [
+        "Deallocates the seal PDA and reclaims rent.",
+        "Intended for cleanup after revocation or user offboarding."
+      ],
+      "discriminator": [
+        93,
+        30,
+        129,
+        46,
+        183,
+        14,
+        147,
+        252
+      ],
+      "accounts": [
+        {
+          "name": "verified_seal",
+          "writable": true
+        },
+        {
+          "name": "program_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "program_config"
+          ]
+        },
+        {
+          "name": "receiver",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize_program",
+      "docs": [
+        "Initializes the singleton program configuration.",
+        "Sets the deployer as the initial authority."
+      ],
+      "discriminator": [
+        176,
+        107,
+        205,
+        168,
+        24,
+        157,
+        175,
+        103
+      ],
+      "accounts": [
+        {
+          "name": "program_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "deployer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize_seal",
+      "docs": [
+        "Allocates the PDA for a user's verified seal.",
+        "Derives the address using the SHA-256 hash of their passkey ID."
+      ],
+      "discriminator": [
+        46,
+        253,
+        182,
+        25,
+        233,
+        178,
+        29,
+        102
+      ],
+      "accounts": [
+        {
+          "name": "verified_seal",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  101,
+                  114,
+                  105,
+                  102,
+                  105,
+                  101,
+                  100,
+                  45,
+                  115,
+                  101,
+                  97,
+                  108
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "passkey_id_hash"
+              }
+            ]
+          }
+        },
+        {
+          "name": "program_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "passkey_id_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "revoke_seal",
+      "docs": [
+        "Invalidates the seal and wipes the VC hash reference."
+      ],
+      "discriminator": [
+        188,
+        60,
+        180,
+        173,
+        242,
+        76,
+        128,
+        31
+      ],
+      "accounts": [
+        {
+          "name": "verified_seal",
+          "writable": true
+        },
+        {
+          "name": "program_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "program_config"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "set_paused",
+      "docs": [
+        "Toggles the global pause state (kill-switch)."
+      ],
+      "discriminator": [
+        91,
+        60,
+        125,
+        192,
+        176,
+        225,
+        166,
+        218
+      ],
+      "accounts": [
+        {
+          "name": "program_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "program_config"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "paused",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "set_verified_seal",
+      "docs": [
+        "Anchors the SHA-256 hash of the off-chain Verifiable Credential (VC).",
+        "Maintains absolute data minimization: no PII is stored on-chain."
+      ],
+      "discriminator": [
+        174,
+        111,
+        118,
+        213,
+        42,
+        210,
+        212,
+        198
+      ],
+      "accounts": [
+        {
+          "name": "verified_seal",
+          "writable": true
+        },
+        {
+          "name": "program_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "program_config"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "vc_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "update_authority",
+      "docs": [
+        "Transfers administrative authority to a new pubkey."
+      ],
+      "discriminator": [
+        32,
+        46,
+        64,
+        28,
+        149,
+        75,
+        243,
+        88
+      ],
+      "accounts": [
+        {
+          "name": "program_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "program_config"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "new_authority",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "verify_status",
+      "docs": [
+        "Lightweight, zero-mutation instruction for CPI integrations.",
+        "Standard clients should query RPC directly to avoid execution overhead."
+      ],
+      "discriminator": [
+        52,
+        194,
+        164,
+        118,
+        241,
+        193,
+        222,
+        214
+      ],
+      "accounts": [
+        {
+          "name": "verified_seal"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "ProgramConfig",
+      "discriminator": [
+        196,
+        210,
+        90,
+        231,
+        144,
+        149,
+        140,
+        63
+      ]
+    },
+    {
+      "name": "VerifiedSeal",
+      "discriminator": [
+        230,
+        131,
+        57,
+        24,
+        41,
+        183,
+        87,
+        147
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AuthorityUpdated",
+      "discriminator": [
+        133,
+        207,
+        24,
+        122,
+        14,
+        234,
+        91,
+        34
+      ]
+    },
+    {
+      "name": "ProgramInitialized",
+      "discriminator": [
+        43,
+        70,
+        110,
+        241,
+        199,
+        218,
+        221,
+        245
+      ]
+    },
+    {
+      "name": "ProgramPausedChanged",
+      "discriminator": [
+        228,
+        37,
+        176,
+        106,
+        214,
+        26,
+        186,
+        213
+      ]
+    },
+    {
+      "name": "SealClosed",
+      "discriminator": [
+        30,
+        81,
+        90,
+        69,
+        226,
+        125,
+        227,
+        210
+      ]
+    },
+    {
+      "name": "SealInitialized",
+      "discriminator": [
+        59,
+        159,
+        20,
+        147,
+        151,
+        251,
+        138,
+        173
+      ]
+    },
+    {
+      "name": "SealRevoked",
+      "discriminator": [
+        65,
+        19,
+        72,
+        83,
+        126,
+        219,
+        215,
+        106
+      ]
+    },
+    {
+      "name": "SealVerificationIdempotent",
+      "discriminator": [
+        53,
+        136,
+        160,
+        50,
+        179,
+        199,
+        5,
+        172
+      ]
+    },
+    {
+      "name": "SealVerified",
+      "discriminator": [
+        149,
+        10,
+        239,
+        86,
+        56,
+        45,
+        45,
+        241
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "UnauthorizedAuthority",
+      "msg": "Access denied: only the registered authority can perform this action."
+    },
+    {
+      "code": 6001,
+      "name": "InvalidCredentialHash",
+      "msg": "Invalid credential hash: passkey hash cannot be zero."
+    },
+    {
+      "code": 6002,
+      "name": "InvalidVcHash",
+      "msg": "Invalid VC hash: SHA-256 of the Verifiable Credential cannot be zero."
+    },
+    {
+      "code": 6003,
+      "name": "InvalidAuthority",
+      "msg": "Invalid authority: cannot set the default/zero authority."
+    },
+    {
+      "code": 6004,
+      "name": "ProgramPaused",
+      "msg": "The program is paused."
+    },
+    {
+      "code": 6005,
+      "name": "SealAlreadyVerified",
+      "msg": "Seal already verified with a different VC hash. Revoke first, then anchor a new VC."
+    },
+    {
+      "code": 6006,
+      "name": "InvalidSealState",
+      "msg": "Invalid seal state for this operation."
+    },
+    {
+      "code": 6007,
+      "name": "CounterOverflow",
+      "msg": "Counter overflow."
+    }
+  ],
+  "types": [
+    {
+      "name": "AuthorityUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "old_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_authority",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProgramConfig",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "version",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProgramInitialized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "version",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProgramPausedChanged",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SealClosed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pda",
+            "type": "pubkey"
+          },
+          {
+            "name": "receiver",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SealInitialized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pda",
+            "type": "pubkey"
+          },
+          {
+            "name": "passkey_id_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "initialized_at",
+            "type": "i64"
+          },
+          {
+            "name": "version",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SealRevoked",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pda",
+            "type": "pubkey"
+          },
+          {
+            "name": "revoked_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SealVerificationIdempotent",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pda",
+            "type": "pubkey"
+          },
+          {
+            "name": "vc_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "verified_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SealVerified",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pda",
+            "type": "pubkey"
+          },
+          {
+            "name": "vc_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "verified_at",
+            "type": "i64"
+          },
+          {
+            "name": "verification_counter",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VerifiedSeal",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "passkey_id_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "vc_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "initialized_at",
+            "type": "i64"
+          },
+          {
+            "name": "verified_at",
+            "type": "i64"
+          },
+          {
+            "name": "revoked_at",
+            "type": "i64"
+          },
+          {
+            "name": "verification_counter",
+            "type": "u64"
+          },
+          {
+            "name": "version",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}

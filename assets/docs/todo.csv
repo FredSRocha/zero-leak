@@ -1,0 +1,34 @@
+date,task_id,task,completed,milestone,goal,duration
+2026-04-06,1,Choose a big problem!,TRUE,Problem Space Analysis,Definition of core pain point and market fit analysis.,6:00:00
+2026-04-07,2,Planning the ideal solution.,TRUE,Technical Architecture and Roadmap,Engineer high‑level solution architecture and feasibility roadmap.,8:00:00
+2026-04-08,3,Create the UI/UX design.,TRUE,UI/UX Component Specification,Finalized wireframes and user flow mapping.,12:00:00
+2026-04-09,4,Define the technical approach.,TRUE,System Architecture Definition,Stack selection and system component modeling.,6:00:00
+2026-04-10,5,Setup configuration and Hello World!,TRUE,Dev Environment Bootstrap,CI/CD pipeline setup and basic boilerplate validation.,4:00:00
+2026-04-11,6,Project review and update.,TRUE,Sprint 1 Audit and Review,Performance auditing and backlog grooming.,3:00:00
+2026-04-12,7,Weekly progress video pitch.,TRUE,Weekly Progress Sync 1,Status reporting and visual progress demonstration.,4:00:00
+2026-04-13,8,Generate Program in Anchor/Rust.,TRUE,Anchor Smart Contract Implementation,Smart contract implementation and instruction logic.,16:00:00
+2026-04-14,9,Program Tests in TypeScript.,TRUE,Anchor Program Test Suite (TS),Automated validation of protocol instructions.,10:00:00
+2026-04-15,10,Authentication: WebAuthn/QR-Code.,TRUE,WebAuthn/QR Auth Integration,Cryptographic handshake and session management.,12:00:00
+2026-04-16,11,On-Chain: Relayer Backend.,TRUE,Off-Chain Relayer Service,Transaction abstraction and gas-less flow architecture.,14:00:00
+2026-04-17,12,Security: JWT and Public API.,TRUE,JWT API Gateway and Local Alpha,Secure public API endpoints with JWT authentication.,8:00:00
+2026-04-18,13,Project review and update.,TRUE,Sprint 2 Audit and Review,Technical debt assessment and output verification.,3:00:00
+2026-04-19,14,Weekly progress video pitch.,TRUE,Weekly Progress Sync 2,Status reporting and visual progress demonstration.,4:00:00
+2026-04-20,15,Update the Anchor Program to global.,TRUE,Global State Contract Migration,Adapt solution architecture for global scalability.,10:00:00
+2026-04-21,16,Rework solution to global scope.,TRUE,Global Scope Refactoring,Refactoring the solution for global scalability.,8:00:00
+2026-04-22,17,Implementation of KYC Zero Leak.,TRUE,Zero-Leak KYC Implementation,Implement Zero Leak KYC verification logic.,14:00:00
+2026-04-23,18,Regulatory and strategic research.,TRUE,Compliance Audit and Strategy Review,Legal framework mapping and risk mitigation plan.,6:00:00
+2026-04-24,19,Landing page and remove mockups.,TRUE,Production Landing Page,Replace all mockups with live assets on Landing Page.,8:00:00
+2026-04-25,20,Project review and update.,TRUE,Sprint 3 Audit and Review,Comprehensive system health and progress audit.,3:00:00
+2026-04-26,21,Weekly progress video pitch.,TRUE,Weekly Progress Sync 3,Execution metrics and project status broadcast.,4:00:00
+2026-04-27,22,Create a script for the Pitch-Deck video.,TRUE,Pitch Deck Scripting,Narrative structure and technical value prop script.,5:00:00
+2026-04-28,23,Record a Pitch-Deck video presentation.,TRUE,Pitch Video Production,"Produce 2-min pitch video covering problem, Arch and market fit.",8:00:00
+2026-04-29,24,Review and finalize the product's UI/UX.,TRUE,UI/UX Finalization,"Conduct UX audit, resolve accessibility/usability tickets.",6:00:00
+2026-04-30,25,Review and finalize the documentation.,TRUE,Technical Documentation Finalization,Finalize the README file for the project repository.,6:00:00
+2026-05-01,26,Create a script for the Demo video.,TRUE,Demo Scripting,Map end-to-end user flows and draft technical demo script.,5:00:00
+2026-05-02,27,Project review and update.,TRUE,Sprint 4 Audit and Review,"Audit pre-submission deliverables, validate demo scripts.",4:00:00
+2026-05-03,28,Weekly progress video pitch.,TRUE,Weekly Progress Sync 4,Record technical progress and sync with project stakeholders.,4:00:00
+2026-05-04,29,Record a Demo video presentation.,TRUE,Demo Video Production,Record end-to-end technical demo.,10:00:00
+2026-05-05,30,Translate the entire project into English.,TRUE,Project Internationalization (EN-US),"Localize UI, docs, and metadata to EN-US.",8:00:00
+2026-05-06,31,Deployment and testing on DevNet.,TRUE,DevNet Deployment and E2E Testing,Deploy smart contracts and dApp to DevNet; execute E2E test suite.,12:00:00
+2026-05-07,32,Choose side tracks of the EARN,TRUE,Side Tracks Frontier Hackathon,Identify applicable side tracks and package aligned deliverables.,4:00:00
+2026-05-08,33,Submit to Colosseum Frontier Hackathon.,TRUE,Official Hackathon Submission,Verify submission criteria and execute portal submission.,2:00:00
